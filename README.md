@@ -183,8 +183,7 @@ node tests/invalid-video.live.e2e.cjs
 ## 反馈与贡献
 
 - 上游功能建议与 Bug 反馈：<https://github.com/0xlau/biliplus/issues>
-- 本仓库的改动与问题：欢迎在本仓库提交 Issue 或 Pull Request。
-- 提交前建议先跑一遍上面的单元测试。
+- 本仓库的改动与问题：我本人完全不会编程，压力我不如压力ai。
 
 ## 致谢
 
