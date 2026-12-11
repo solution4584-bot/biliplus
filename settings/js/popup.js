@@ -6,7 +6,13 @@ const MODULE_KEYS = Object.freeze({
     'feed-roll-history-btn',
     'reject-information-cocoon'
   ],
-  playback: ['stepless-video-rate', 'video-rate-remember', 'auto-widescreen', 'auto-subtitle'],
+  playback: [
+    'stepless-video-rate',
+    'video-rate-remember',
+    'auto-widescreen',
+    'collapse-live-sidebar',
+    'auto-subtitle'
+  ],
   search: ['hide-hot-search-list']
 });
 

@@ -18,6 +18,7 @@ const featureSettings = Object.freeze({
   'biliplus-enable': true,
   'clean-home-page': true,
   'hide-live-content': true,
+  'collapse-live-sidebar': true,
   'hide-ad-content': true,
   'feed-roll-history-btn': true,
   'reject-information-cocoon': true,
@@ -263,6 +264,7 @@ async function runCycle(cycle) {
     assert.equal(await page.locator('body[biliplus-clean-mode]').count(), 1);
     assert.equal(await page.locator('html[biliplus-information-cocoon]').count(), 1);
     assert.equal(await page.locator('html[biliplus-hide-live-content]').count(), 1);
+    assert.equal(await page.locator('html[biliplus-collapse-live-sidebar]').count(), 1);
     assert.equal(await page.locator('html[biliplus-hide-ad-content]').count(), 1);
     assert.equal(await page.locator('#feed-roll-back-btn').count(), 1);
     assert.equal(await page.locator('#feed-roll-next-btn').count(), 1);
@@ -522,6 +524,11 @@ async function runCycle(cycle) {
       return !document.documentElement.hasAttribute('biliplus-hide-live-content') &&
         !document.documentElement.hasAttribute('biliplus-hide-ad-content');
     });
+    assert.equal(
+      await page.locator('html[biliplus-collapse-live-sidebar]').count(),
+      1,
+      'the live-room sidebar collapse must survive disabling the recommendation filters',
+    );
     await page.locator('#feed-roll-back-btn').click();
     await page.waitForSelector('#biliplus-history-node-probe', { state: 'attached' });
     const restoredFilterState = await page.locator('#biliplus-history-node-probe').evaluate(probe => {
@@ -673,12 +680,15 @@ async function runCycle(cycle) {
     );
     result.assertions.push('master pause removes runtime UI without erasing saved rate');
 
-    await worker.evaluate(() => chrome.storage.sync.set({ 'biliplus-enable': true }));
+    await worker.evaluate(() => chrome.storage.sync.set({
+      'biliplus-enable': true,
+      'collapse-live-sidebar': true,
+    }));
     let liveRoomLayout = null;
     for (const roomUrl of [...liveRoomCandidates].reverse()) {
       await page.goto(roomUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForFunction(
-        () => document.documentElement.hasAttribute('biliplus-hide-live-content'),
+        () => document.documentElement.hasAttribute('biliplus-collapse-live-sidebar'),
         null,
         { timeout: 15000 },
       );

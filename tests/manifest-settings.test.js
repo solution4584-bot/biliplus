@@ -42,6 +42,7 @@ test('full settings page exposes every new preference once', () => {
   const html = fs.readFileSync(path.join(root, 'settings/settings.html'), 'utf8');
   const requiredKeys = [
     'hide-live-content',
+    'collapse-live-sidebar',
     'hide-ad-content',
     'feed-roll-history-btn',
     'reject-information-cocoon',

@@ -247,11 +247,13 @@
     'biliplus-enable',
     'hide-live-content',
     'hide-ad-content',
+    'collapse-live-sidebar',
   ];
   const state = {
     enabled: false,
     hideLive: false,
     hideAds: false,
+    collapseLiveSidebar: false,
   };
   let observer;
   let scanScheduled = false;
@@ -266,6 +268,10 @@
     root.toggleAttribute(
       'biliplus-hide-ad-content',
       state.enabled && state.hideAds
+    );
+    root.toggleAttribute(
+      'biliplus-collapse-live-sidebar',
+      state.enabled && state.collapseLiveSidebar
     );
   };
 
@@ -392,6 +398,7 @@
     state.enabled = Boolean(values['biliplus-enable']);
     state.hideLive = Boolean(values['hide-live-content']);
     state.hideAds = Boolean(values['hide-ad-content']);
+    state.collapseLiveSidebar = Boolean(values['collapse-live-sidebar']);
     updateRootAttributes();
     if (state.enabled && (state.hideLive || state.hideAds)) {
       scanRoot(documentObject.documentElement);

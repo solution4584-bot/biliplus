@@ -27,6 +27,7 @@
         'biliplus-enable': true,
         'hide-live-content': true,
         'hide-ad-content': true,
+        'collapse-live-sidebar': true,
         'feed-roll-history-btn': true,
       };
       const storageListeners = [];
@@ -163,6 +164,47 @@
           assert(
             !dynamicCard.classList.contains('biliplus-filtered-live-content'),
             'turning the live filter off must restore cards without a reload'
+          );
+          assert(
+            getComputedStyle(document.getElementById('aside-area-vm')).display ===
+              'none' &&
+              document.documentElement.hasAttribute(
+                'biliplus-collapse-live-sidebar'
+              ),
+            'disabling the live recommendation filter must keep the live-room sidebar collapsed'
+          );
+
+          settings['collapse-live-sidebar'] = false;
+          for (const listener of storageListeners) {
+            listener(
+              { 'collapse-live-sidebar': { oldValue: true, newValue: false } },
+              'sync'
+            );
+          }
+          await waitForMicrotasks();
+          assert(
+            getComputedStyle(document.getElementById('aside-area-vm')).display !==
+              'none' &&
+              getComputedStyle(document.getElementById('player-ctnr')).width ===
+                '300px' &&
+              !document.documentElement.hasAttribute(
+                'biliplus-collapse-live-sidebar'
+              ),
+            'turning the sidebar collapse off must restore the live room chat rail'
+          );
+
+          settings['collapse-live-sidebar'] = true;
+          for (const listener of storageListeners) {
+            listener(
+              { 'collapse-live-sidebar': { oldValue: false, newValue: true } },
+              'sync'
+            );
+          }
+          await waitForMicrotasks();
+          assert(
+            getComputedStyle(document.getElementById('aside-area-vm')).display ===
+              'none',
+            're-enabling the sidebar collapse must hide the rail again'
           );
 
           settings['hide-ad-content'] = false;
