@@ -126,12 +126,13 @@ _Below is an example of how you can manual installing from source code._
    > ls
    biliplus.zip
    ```
-4. Dragging `biliplus.zip` to Chrome/Edge Extension Page
+4. Unzip `biliplus.zip` and load the unpacked folder. Chrome and Edge cannot install a zip directly from the extensions page.
     ```sh
     # Extension Page
     chrome://extensions
     edge://extensions
     ```
+    Turn on Developer mode, click "Load unpacked", and select the unzipped folder that directly contains `manifest.json`.
 5. More details you can visit [chromebook](https://support.google.com/chromebook/topic/3415446) to install extensions.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

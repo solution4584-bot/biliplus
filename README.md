@@ -2,10 +2,9 @@
 
 <div align="center">
   <img src="logo.png" alt="BiliPlus" width="96" height="96" />
-  <p>为细节控准备的 bilibili.com 增强扩展 · Manifest V3 · 版本 1.2.0</p>
+  <p>为细节控准备的 bilibili.com 增强扩展 · Manifest V3</p>
 </div>
 
->**这个fork的全部内容都由dsh生成**
 > **这是一个衍生版本（fork）。** 上游项目是 [0xlau/biliplus](https://github.com/0xlau/biliplus)，本项目在其源码基础上修改，主要用于验证并落地 [issue #231](https://github.com/0xlau/biliplus/issues/231) 提出的开关拆分。与上游的差异见[相对上游的改动](#相对上游的改动)。
 >
 > English documentation: [README.en.md](README.en.md)
@@ -58,17 +57,29 @@
 
 ## 安装
 
-扩展没有构建步骤，仓库里的源码可以直接加载。
+扩展没有构建步骤：发布包就是源码目录的压缩，解压后即可加载。Chrome/Edge 不支持把 zip 直接拖进扩展页安装，必须先解压。
 
-### 从源码加载（推荐）
+### 从 Release 安装（普通用户）
 
-1. 克隆或下载本仓库。
-2. 打开扩展管理页：
+1. 打开本仓库的 **Releases** 页面，下载最新版本的 `biliplus.zip`。
+2. 解压到一个固定目录（例如 `D:\biliplus`）。解压后该目录应当直接包含 `manifest.json`，而不是再套一层文件夹。
+3. 打开扩展管理页：
    - Chrome：`chrome://extensions`
    - Edge：`edge://extensions`
-3. 打开右上角「开发者模式」。
-4. 点击「加载已解压的扩展程序」，选择仓库根目录（包含 `manifest.json` 的那一层）。
-5. 打开 bilibili.com，在扩展弹窗或设置页按需开启功能。
+4. 打开右上角「开发者模式」。
+5. 点击「加载已解压的扩展程序」，选择第 2 步解压出来的目录。
+6. 打开 bilibili.com；扩展图标会出现在工具栏，点击可打开弹窗。
+
+升级时：下载新版本 zip，解压覆盖同一个目录，然后在扩展管理页点该扩展的「重新加载」按钮。请保留这个解压目录，Chrome 会直接从该目录读取扩展文件。
+
+> 如果 Releases 里暂时还没有可用安装包，可以按下面的「从源码加载」直接加载仓库目录，或先自行执行打包命令生成 zip。
+
+### 从源码加载（开发调试）
+
+1. 克隆或下载本仓库源码。
+2. 打开扩展管理页并开启「开发者模式」。
+3. 点击「加载已解压的扩展程序」，选择仓库根目录（包含 `manifest.json` 的那一层）。
+4. 修改源码后，在扩展管理页点「重新加载」即可生效，无需构建。
 
 ### 打包为 zip
 
@@ -82,7 +93,7 @@ make zip
 make.bat
 ```
 
-生成的 `biliplus.zip` 包含 `css/`、`scripts/`、`settings/`、`manifest.json` 与 `logo.png`，不含测试文件。
+生成的 `biliplus.zip` 根目录直接是 `manifest.json`、`css/`、`scripts/`、`settings/` 与 `logo.png`，不含测试文件；上传 GitHub Release 或 Chrome Web Store 都用这个包，不要解压后再打包成带外层文件夹的压缩包。
 
 ### 在线商店版本
 
@@ -176,3 +187,7 @@ node tests/invalid-video.live.e2e.cjs
 ## 致谢
 
 - [0xlau/biliplus](https://github.com/0xlau/biliplus)：本项目的上游与基础
+- [bilibili](https://www.bilibili.com/)：本项目服务的目标网站
+- [biliscope](https://github.com/gaogaotiantian/biliscope)
+- [Chrome Extension Docs](https://developer.chrome.com/docs/extensions)
+- [Remixicon](https://remixicon.com/)
