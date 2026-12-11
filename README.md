@@ -188,3 +188,4 @@ node tests/invalid-video.live.e2e.cjs
 ## 致谢
 
 - [0xlau/biliplus](https://github.com/0xlau/biliplus)：本项目的上游与基础
+- [issue #231](https://github.com/0xlau/biliplus/issues/231) 
