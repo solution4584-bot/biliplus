@@ -5,6 +5,8 @@
   <p>为细节控准备的 bilibili.com 增强扩展 · Manifest V3</p>
 </div>
 
+>**这个fork全部由dsh生成**
+>
 > **这是一个衍生版本（fork）。** 上游项目是 [0xlau/biliplus](https://github.com/0xlau/biliplus)，本项目在其源码基础上修改，主要用于验证并落地 [issue #231](https://github.com/0xlau/biliplus/issues/231) 提出的开关拆分。与上游的差异见[相对上游的改动](#相对上游的改动)。
 >
 > English documentation: [README.en.md](README.en.md)
@@ -187,7 +189,3 @@ node tests/invalid-video.live.e2e.cjs
 ## 致谢
 
 - [0xlau/biliplus](https://github.com/0xlau/biliplus)：本项目的上游与基础
-- [bilibili](https://www.bilibili.com/)：本项目服务的目标网站
-- [biliscope](https://github.com/gaogaotiantian/biliscope)
-- [Chrome Extension Docs](https://developer.chrome.com/docs/extensions)
-- [Remixicon](https://remixicon.com/)
